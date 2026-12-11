@@ -13,7 +13,7 @@ import { musica } from './musica.js';
 const M = musica();
 
 const P = window.Planta, $ = s => document.querySelector(s), clamp = P.clamp;
-const VER = '0.13';
+const VER = '0.14';
 const GATHER = 2800, GROW = 24000;          // ms: la luz se junta en la semilla, luego crece
 /* Endeles vive junto a Xinas en el mismo sitio: /app/xinas/ → /app/endeles/ */
 /* Endeles vive en su propio dominio; mientras no responda, se usa la carpeta de siempre */
@@ -483,7 +483,8 @@ function lectura(){
   const filas = [[tr('brillo'), Math.round(f.b*100)], [tr('contraste'), Math.round(f.c*100)], [tr('bordes'), Math.round(f.e*100)], [tr('ángulo'), Math.round(f.a*180) + '°'],
     [tr('peso'), `${Math.round(f.x*100)} · ${Math.round(f.y*100)}`], [tr('instante'), `${p(w.getDate())}.${p(w.getMonth()+1)}.${w.getFullYear()} · ${p(w.getHours())}:${p(w.getMinutes())}`],
     [tr('lugar'), (S.place || '').trim() || (S.lat != null ? `${S.lat.toFixed(2)}, ${S.lon.toFixed(2)}` : tr('sin ubicación'))]];
-  const dl = $('#lDatos'); dl.innerHTML = filas.map(([k, v]) => `<dt class="ap">${k}</dt><dd class="ap">${v}</dd>`).join('');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const dl = $('#lDatos'); dl.innerHTML = filas.map(([k, v]) => `<dt class="ap">${esc(k)}</dt><dd class="ap">${esc(v)}</dd>`).join('');
   const hx = P.hexagram(f), hg = $('#lHex'); hg.innerHTML = ''; for (let i=5;i>=0;i--){ const r = document.createElement('i'); r.className = hx.lines[i] ? 'y' : 'n'; r.dataset.i = i; hg.append(r); }
   $('#lCodigo').textContent = '';
   const at = (ms, fn) => lectT.push(setTimeout(fn, ms));

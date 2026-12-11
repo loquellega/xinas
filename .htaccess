@@ -1,0 +1,26 @@
+# Xinas · cabeceras de seguridad (Apache / LiteSpeed en cPanel)
+# La política de contenido (CSP) principal va dentro de index.html; aquí van las cabeceras
+# que solo el servidor puede poner.
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # cámara y ubicación solo para esta app; nada de micrófono, pagos ni USB
+  Header always set Permissions-Policy "camera=(self), geolocation=(self), microphone=(), payment=(), usb=(), bluetooth=(self)"
+  # que nadie la meta en un iframe ajeno
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# los archivos de trabajo no se sirven (por si se suben por error)
+<FilesMatch "\.(py|md|json|lock|map)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+<FilesMatch "^manifest\.webmanifest$">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</FilesMatch>

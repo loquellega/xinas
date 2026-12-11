@@ -76,6 +76,12 @@ Each stage of sprouting brings, besides its verse, a short paraphrased reading f
 
 Add it to the home screen from Safari (Share › Add to Home Screen): it opens full screen, with its icon and launch screen, and works offline. Upload `index.html`, `manifest.webmanifest`, `sw.js` and `iconos/` to `https://hectorcruz.com.mx/app/xinas/`, with Endeles and its `semillas.php` in `…/app/endeles/`. Serve both over HTTPS. Build from source with `npm install && python3 build.py`.
 
+## Seguridad · Security
+
+Política de contenido (CSP) con el hash de cada script en línea, generada en cada build; cabeceras de seguridad en `.htaccess`. Detalles y cómo reportar un problema en [SECURITY.md](SECURITY.md).
+
+Content Security Policy with per-script hashes generated on every build, security headers in `.htaccess`. See [SECURITY.md](SECURITY.md).
+
 ## Idiomas · Languages · Langues
 
 Xinas habla español, inglés y francés. Elige el idioma del teléfono y se puede cambiar abajo en el umbral (es · en · fr); al sembrar, Endeles se abre en el mismo idioma. Los textos están en `src/i18n/en.json` y `src/i18n/fr.json`, con la frase en español como clave.
